@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "caveman"
+name = "fewtoken"
 version = "0.1.0"
-description = "Deterministic LLM prompt/context compression ('talk like a caveman') that cuts tokens while protecting facts — pure-stdlib, optional tiktoken."
+description = "Deterministic LLM prompt/context compression that cuts tokens while protecting facts — pure-stdlib, optional tiktoken."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -25,10 +25,10 @@ tiktoken = ["tiktoken>=0.5"]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.urls]
-Repository = "https://github.com/Amarel-Taylor-Scott/caveman"
+Repository = "https://github.com/Amarel-Taylor-Scott/fewtoken"
 
 [project.scripts]
-caveman = "caveman.cli:main"
+fewtoken = "caveman.cli:main"
 
 [tool.setuptools]
 packages = ["caveman"]

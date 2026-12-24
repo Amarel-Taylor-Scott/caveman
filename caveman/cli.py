@@ -1,4 +1,4 @@
-"""caveman CLI — compress prompts/context and report token savings."""
+"""fewtoken CLI — compress prompts/context and report token savings."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def cmd_compress(args: argparse.Namespace) -> int:
         print(result.compressed)
     if args.stats or args.out:
         print(
-            f"[caveman] level {result.level}: "
+            f"[fewtoken] level {result.level}: "
             f"{result.original_tokens} → {result.compressed_tokens} tokens "
             f"({result.saved_tokens} saved, {result.percent_saved}%)",
             file=sys.stderr,
@@ -43,13 +43,13 @@ def cmd_stats(args: argparse.Namespace) -> int:
 
 
 def cmd_version(_: argparse.Namespace) -> int:
-    print(f"caveman {__version__}")
+    print(f"fewtoken {__version__}")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="caveman",
-                                description="Compress prompts/context (talk like a caveman) and report token savings")
+    p = argparse.ArgumentParser(prog="fewtoken",
+                                description="Compress prompts/context and report token savings")
     p.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command")
 

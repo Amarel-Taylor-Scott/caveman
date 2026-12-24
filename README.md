@@ -1,15 +1,14 @@
-# 🪨 caveman
+# fewtoken
 
-[![CI](https://github.com/Amarel-Taylor-Scott/caveman/actions/workflows/ci.yml/badge.svg)](https://github.com/Amarel-Taylor-Scott/caveman/actions/workflows/ci.yml)
+[![CI](https://github.com/Amarel-Taylor-Scott/fewtoken/actions/workflows/ci.yml/badge.svg)](https://github.com/Amarel-Taylor-Scott/fewtoken/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**why use many token when few token do trick.**
+`fewtoken` shortens the text you send to a language model: it removes filler
+words and some grammar, and reports how many tokens that saved. It is
+deterministic and uses only the Python standard library.
 
-`caveman` compresses prompts and context for LLMs by stripping predictable
-grammar and filler — articles, politeness, hedges, low-information auxiliaries —
-so you send fewer tokens for the same meaning. It's deterministic, pure-stdlib,
-and reports exactly how much you saved.
+The command is `fewtoken`. The Python import name is still `caveman`.
 
 **The safety rule:** it never drops information. Numbers, code spans, URLs/emails,
 capitalized words (proper nouns / acronyms), and **negations** (`not`, `no`,
@@ -26,15 +25,15 @@ pip install -e '.[tiktoken]'      # add exact token counts
 ## Quick start
 
 ```bash
-caveman compress prompt.txt --level 2 --out small.txt
-echo "Could you please just summarize the report for me?" | caveman compress - --level 3 --stats
-caveman stats prompt.txt --level 3
+fewtoken compress prompt.txt --level 2 --out small.txt
+echo "Could you please just summarize the report for me?" | fewtoken compress - --level 3 --stats
+fewtoken stats prompt.txt --level 3
 ```
 
 Example (`--level 3 --stats`):
 
 ```
-[caveman] level 3: 36 → 25 tokens (11 saved, 30.6%)
+[fewtoken] level 3: 36 → 25 tokens (11 saved, 30.6%)
 Could you summarize report? Dr. Smith wants $10,000 figure and 42% increase. Do not skip deadline.
 ```
 
@@ -74,6 +73,13 @@ print(r.original_tokens, "→", r.compressed_tokens, f"({r.percent_saved}% saved
 This is *lossy* compression for **LLM input** — it trades grammatical polish for
 tokens. Don't use it on text meant for humans, and review aggressive (level 3)
 output on critical prompts.
+
+## Related project
+
+This project was first published under the name caveman. The idea of answering
+in very few words is known from [Caveman](https://github.com/JuliusBrussee/caveman)
+by Julius Brussee. This is a separate program with its own code. It is not
+affiliated with or endorsed by that project.
 
 ## License
 
